@@ -1,0 +1,25 @@
+idea:
+  title: Factorio for Social Ecosystem
+  domain: artificial_intelligence
+  hypothesis: 'It is possible to create a game that combines elements of Lemmings,
+    Factorio, and social operator roles, where players set up systems of LLM personas
+    to collaboratively complete tasks more efficiently. As the system scales and failures
+    emerge, LLMs can be used to diagnose and address problems that become too complex
+    for manual intervention.
+
+    '
+  background:
+    description: "Using LLMs, could we make a game that's a combination between Lemmings,\
+      \ Factorio, and being a social operator? One in which you have to setup a system\
+      \ of LLM personas to work at a task more efficiently\u2014and can watch them\
+      \ fail and use LLMs to diagnose problems as the scale becomes too large for\
+      \ you to sift through?\n"
+  metadata:
+    author: Ari Holtzman
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/Vfqf5VJCdQBBmjBlJEpj
+    idea_id: factorio_for_social_ecosystem_20260322_063926_9db1af76
+    created_at: '2026-03-22T06:39:26.927956'
+    status: submitted
+    github_repo_name: factorio-social-ai-claude
+    github_repo_url: https://github.com/Hypogenic-AI/factorio-social-ai-claude
