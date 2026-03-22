@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Multi-agent LLM frameworks.}
+A growing body of work explores multi-agent collaboration with LLMs.
+\citet{hong2024metagpt} introduce MetaGPT, which encodes Standardized Operating Procedures (SOPs) into agent pipelines with specialized roles (product manager, architect, engineer, QA) communicating through structured documents rather than free-form chat.
+\citet{qian2024chatdev} propose ChatDev, a chat-chain mechanism where agents in professional roles collaborate through structured dialogue phases.
+\citet{wu2023autogen} present AutoGen, a flexible framework for building applications via customizable, conversable agents.
+\citet{chen2023agentverse} develop AgentVerse, which supports dynamic group composition through a four-stage loop of recruitment, decision-making, execution, and evaluation.
+These frameworks demonstrate the viability of role-specialized agent pipelines but require programming to configure and provide limited support for failure diagnosis.
+Unlike these systems, we focus on whether topology choice produces strategically meaningful differences in failure profiles---a prerequisite for any interactive orchestration interface.
+
+\para{Emergent agent behaviors.}
+\citet{park2023generative} create a sandbox of 25 LLM agents that autonomously form relationships, spread information, and coordinate group activities---demonstrating that LLM agents can exhibit emergent social dynamics from minimal specifications.
+This work is the closest precedent for the ``Lemmings'' aspect of our vision: autonomous agents navigating a social world.
+\citet{du2023debate} show that multi-agent debate improves factuality and reasoning through iterative refinement across multiple LLM instances.
+We build on these insights by implementing a debate topology and characterizing its failure profile relative to simpler pipeline structures.
+
+\para{Scaling multi-agent systems.}
+\citet{qian2025scaling} introduce MACNET, which organizes multi-agent collaboration as directed acyclic graphs (DAGs) supporting chain, star, tree, mesh, and random topologies at scales exceeding 1,000 agents.
+They discover a collaborative scaling law where performance follows logistic growth with agent count, and find that irregular topologies unexpectedly outperform regular ones.
+Our work complements MACNET by focusing not on scaling performance but on scaling \emph{diagnostics}---whether LLMs can identify what goes wrong as systems grow in complexity.
+
+\para{Failure analysis in multi-agent systems.}
+\citet{cemri2025mast} provide the most comprehensive failure analysis to date, introducing the \mast taxonomy with 14 failure modes across 3 categories (specification, coordination, verification) and annotating 1,642 execution traces from 7 frameworks.
+They find failure rates of 41--87\% across state-of-the-art systems and demonstrate that failures stem from system design rather than LLM limitations alone.
+We use \mast as our diagnostic vocabulary and its human-annotated traces as ground truth, extending their post-hoc analysis to evaluate whether LLMs can perform failure classification in a manner suitable for real-time diagnostic feedback.
+
+\para{Game-based interfaces for complex systems.}
+While no existing work applies game design to multi-agent LLM orchestration, there is precedent for using game mechanics to make complex systems accessible.
+Factory-building games (Factorio, Shapez) teach logistics and optimization; programming games (SpaceChem, Zachtronics titles) teach computational thinking; and agent-based games (Lemmings, Pikmin) teach resource coordination.
+Our work draws on these design traditions to argue that multi-agent orchestration---with its topology choices, failure diagnosis, and optimization tradeoffs---has the structural properties needed for engaging gameplay.

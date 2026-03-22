@@ -1,0 +1,136 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Experiment 1: LLM Failure Diagnosis}
+\label{sec:results_exp1}
+
+\Tabref{tab:diagnosis} presents the diagnostic accuracy of \gptfull across three prompting strategies on the human-labeled \mastdata traces.
+
+\begin{table}[t]
+    \centering
+    \caption{Diagnostic accuracy on 18 human-labeled \mast traces. Category accuracy measures whether the correct failure category is identified regardless of specific code. Best results in \textbf{bold}.}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Strategy & Exact Match & Mean F1 & Category Acc. \\
+        \midrule
+        \zeroshot  & 0.053 & 0.234 & 0.684 \\
+        \fewshot   & 0.053 & \textbf{0.251} & 0.737 \\
+        \cot       & 0.053 & 0.249 & \textbf{0.789} \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:diagnosis}
+\end{table}
+
+All three strategies achieve identical exact match rates (5.3\%), indicating that precisely reproducing the full set of human-annotated failure codes is difficult regardless of prompting approach.
+However, category-level accuracy improves substantially from \zeroshot (68.4\%) to \cot (78.9\%), a 10.5 percentage point gain.
+\cot prompting helps the model identify the right \emph{kind} of failure even when the specific code is wrong.
+Interestingly, \fewshot achieves a marginally higher mean F1 (0.251 vs.\ 0.249) than \cot, suggesting that examples help with precision while chain-of-thought reasoning helps with broad categorization.
+
+On the extended evaluation of 50 traces from the full \mastdata corpus (using \cot), exact match drops to 4.0\% and mean F1 to 0.183.
+This decline is expected: the full dataset uses LLM-generated labels as ground truth, introducing noise from labeler disagreement and annotation artifacts.
+
+\para{Where diagnosis succeeds and fails.}
+The model reliably identifies step repetition (mode 2.2), which produces distinctive patterns in traces---repeated agent outputs with minimal variation.
+Role disobedience (mode 2.6) is also well-detected, as agents clearly act outside their defined scope.
+The model struggles most with fine-grained distinctions between similar modes (\eg 1.3 ``undetected ambiguities'' vs.\ 1.4 ``failure to elicit clarification''), and with traces where multiple failure modes co-occur.
+
+\subsection{Experiment 2: Pipeline Topology Comparison}
+\label{sec:results_exp2}
+
+\Tabref{tab:topology} summarizes the performance and failure characteristics of each topology across 10 tasks.
+
+\begin{table}[t]
+    \centering
+    \caption{Topology comparison across 10 tasks. All topologies achieve perfect task completion and quality scores, but differ substantially in the number and type of detected process failures. Best failure count in \textbf{bold}.}
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        Topology & Completion & Quality & Failures & Dominant Category \\
+        \midrule
+        \chainT (3 agents)  & 100\% & 5.0 & \textbf{5}  & Specification \\
+        \hubT (4 agents)    & 100\% & 5.0 & 13 & Coordination \\
+        \debateT (5 agents) & 100\% & 5.0 & 20 & Coordination \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:topology}
+\end{table}
+
+All topologies achieve 100\% task completion with perfect quality scores (5.0/5.0), confirming that the tasks are within \gptmini's capabilities.
+The key finding is that topologies produce \emph{process failures}---coordination inefficiencies detected in the execution trace---even when the final output is correct.
+These process failures are precisely the signals a game-based diagnostic system would surface.
+
+\Tabref{tab:failure_heatmap} shows the full failure mode distribution across topologies.
+
+\begin{table}[t]
+    \centering
+    \caption{Failure mode distribution by topology. Each cell shows the count of detected failures. Modes not observed in any topology are omitted. Step repetition (2.2) is the dominant coordination failure, appearing 6 times in the \debateT topology.}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccc@{}}
+        \toprule
+        Mode & Description & \chainT & \hubT & \debateT \\
+        \midrule
+        1.1 & Poor task constraint compliance & 3 & 2 & 3 \\
+        1.2 & Reasoning-action inconsistency & 0 & 0 & 2 \\
+        1.3 & Undetected ambiguities & 1 & 0 & 2 \\
+        1.4 & Fail to elicit clarification & 1 & 1 & 2 \\
+        1.5 & Unaware of stopping conditions & 0 & 1 & 0 \\
+        \cmidrule(lr){1-5}
+        2.1 & Unbatched repetitive execution & 0 & 0 & 1 \\
+        2.2 & Step repetition & 0 & 3 & \textbf{6} \\
+        2.5 & Derailment from task & 0 & 2 & 3 \\
+        2.6 & Disobey role specification & 0 & 3 & 1 \\
+        \cmidrule(lr){1-5}
+        3.2 & Withholding information & 0 & 1 & 0 \\
+        \midrule
+        & \textbf{Total} & \textbf{5} & 13 & 20 \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:failure_heatmap}
+\end{table}
+
+Three patterns emerge.
+First, the \chainT topology produces primarily specification failures (Category~1), with no coordination or verification failures.
+Its sequential structure avoids the coordination overhead that plagues more complex topologies.
+Second, the \hubT topology introduces coordination failures, particularly step repetition (2.2, 3 occurrences) and role disobedience (2.6, 3 occurrences).
+When the coordinator dispatches broad instructions, specialists tend to overstep their defined roles.
+Third, the \debateT topology has the most failures overall (20), driven by step repetition (6 occurrences)---the two proposers and two critics frequently duplicate each other's work.
+
+These topology-dependent failure profiles represent the strategic tradeoffs a game would surface: the \chainT topology is efficient but offers no redundancy, while the \debateT topology provides redundancy but wastes computational effort on repeated steps.
+
+\subsection{Experiment 3: Diagnostic Scaling}
+\label{sec:results_exp3}
+
+\Tabref{tab:scaling} presents the scaling analysis results.
+
+\begin{table}[t]
+    \centering
+    \caption{Scaling analysis. \figtop: Spearman correlation between trace complexity and diagnostic agreement on the Experiment~1 dataset shows no significant relationship. \figbottom: Topology-level comparison shows that more complex topologies (longer traces, more agents) have more failures but equivalent quality.}
+    \begin{tabular}{@{}lc@{}}
+        \toprule
+        Metric & Value \\
+        \midrule
+        Spearman $\rho$ (complexity vs.\ agreement) & 0.073 \\
+        $p$-value & 0.632 \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.5em}
+
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Topology & Mean Trace Length & Mean Failures & Mean Quality \\
+        \midrule
+        \chainT  & 4,201 chars & 0.5 & 5.0 \\
+        \hubT    & 4,530 chars & 1.3 & 5.0 \\
+        \debateT & 9,019 chars & 2.0 & 5.0 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:scaling}
+\end{table}
+
+The Spearman correlation between trace complexity (character length) and diagnostic agreement is $\rho = 0.073$ ($p = 0.632$), indicating no significant relationship.
+LLM diagnostics do not degrade as traces grow longer within the tested range.
+This is an encouraging result: it suggests that the model focuses on salient failure signals regardless of surrounding context length.
+
+At the topology level, the \debateT topology produces traces roughly twice as long as \chainT (9,019 vs.\ 4,201 characters) and detects 4$\times$ more failures, yet the diagnostic system identifies these failures without apparent difficulty.
+The flat scaling curve supports the viability of LLM diagnostics for systems that grow beyond the point of manual inspection.

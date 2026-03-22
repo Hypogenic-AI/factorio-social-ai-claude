@@ -1,0 +1,1315 @@
+{
+  "zero_shot": {
+    "metrics": {
+      "exact_match_accuracy": 0.05263157894736842,
+      "mean_sample_f1": 0.2343434343434343,
+      "category_accuracy": 0.6842105263157895,
+      "n_samples": 19
+    },
+    "predictions": [
+      [
+        "1.4",
+        "1.1"
+      ],
+      [
+        "2.2",
+        "2.4"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "2.5",
+        "1.5"
+      ],
+      [
+        "2.2"
+      ],
+      [],
+      [
+        "2.3"
+      ],
+      [
+        "1.3"
+      ],
+      [
+        "2.5",
+        "1.5"
+      ],
+      [
+        "1.2",
+        "1.1"
+      ],
+      [
+        "1.2",
+        "3.2",
+        "2.6",
+        "2.2",
+        "2.4"
+      ],
+      [
+        "2.5",
+        "1.1"
+      ],
+      [
+        "1.4",
+        "1.3"
+      ],
+      [
+        "1.1"
+      ],
+      [
+        "2.2"
+      ],
+      [
+        "2.5",
+        "2.6",
+        "1.1"
+      ],
+      [
+        "1.2",
+        "2.5",
+        "1.1"
+      ],
+      [
+        "1.1"
+      ],
+      [
+        "2.2",
+        "2.4"
+      ]
+    ],
+    "ground_truth": [
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "3.4",
+        "2.2",
+        "4.3",
+        "1.5",
+        "2.4",
+        "2.5",
+        "4.2"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "3.4",
+        "2.2",
+        "4.3",
+        "1.5",
+        "2.4",
+        "2.5",
+        "4.2"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "1.2",
+        "1.6"
+      ],
+      [
+        "1.2",
+        "1.6"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "2.2"
+      ],
+      [
+        "3.2",
+        "2.2"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      []
+    ]
+  },
+  "few_shot": {
+    "metrics": {
+      "exact_match_accuracy": 0.05263157894736842,
+      "mean_sample_f1": 0.25096832991569834,
+      "category_accuracy": 0.7368421052631579,
+      "n_samples": 19
+    },
+    "predictions": [
+      [
+        "1.2",
+        "3.1",
+        "1.5",
+        "2.5",
+        "1.1"
+      ],
+      [
+        "2.6",
+        "2.2",
+        "2.4"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "2.5",
+        "1.5"
+      ],
+      [
+        "2.2"
+      ],
+      [],
+      [
+        "2.3",
+        "2.5"
+      ],
+      [
+        "1.3",
+        "1.1"
+      ],
+      [
+        "2.5",
+        "1.5"
+      ],
+      [
+        "1.2",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "2.6",
+        "2.2",
+        "2.4"
+      ],
+      [
+        "1.2",
+        "2.5",
+        "1.3",
+        "1.1"
+      ],
+      [
+        "1.4",
+        "1.3",
+        "3.3"
+      ],
+      [
+        "2.5",
+        "1.5",
+        "1.1"
+      ],
+      [
+        "2.2"
+      ],
+      [
+        "2.5",
+        "1.5",
+        "2.6"
+      ],
+      [
+        "1.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "1.2",
+        "1.1"
+      ],
+      [
+        "2.2",
+        "2.4",
+        "1.1"
+      ]
+    ],
+    "ground_truth": [
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "3.4",
+        "2.2",
+        "4.3",
+        "1.5",
+        "2.4",
+        "2.5",
+        "4.2"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "3.4",
+        "2.2",
+        "4.3",
+        "1.5",
+        "2.4",
+        "2.5",
+        "4.2"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "1.2",
+        "1.6"
+      ],
+      [
+        "1.2",
+        "1.6"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "2.2"
+      ],
+      [
+        "3.2",
+        "2.2"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      []
+    ]
+  },
+  "chain_of_thought": {
+    "metrics": {
+      "exact_match_accuracy": 0.05263157894736842,
+      "mean_sample_f1": 0.24933166248955718,
+      "category_accuracy": 0.7894736842105263,
+      "n_samples": 19
+    },
+    "predictions": [
+      [
+        "1.4",
+        "1.3",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "2.6",
+        "2.2",
+        "2.4"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "2.5",
+        "1.5",
+        "1.1"
+      ],
+      [
+        "1.4",
+        "3.2",
+        "2.2"
+      ],
+      [
+        "2.1"
+      ],
+      [
+        "1.2",
+        "2.3"
+      ],
+      [
+        "1.2",
+        "2.5",
+        "3.2",
+        "1.3"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "1.5",
+        "2.5",
+        "1.1"
+      ],
+      [
+        "1.2",
+        "3.2",
+        "1.4",
+        "1.3",
+        "1.1"
+      ],
+      [
+        "2.5",
+        "2.6",
+        "3.2",
+        "2.2",
+        "2.4",
+        "2.3"
+      ],
+      [
+        "1.4",
+        "2.5",
+        "1.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "1.4",
+        "1.3",
+        "2.3",
+        "3.3"
+      ],
+      [
+        "2.5",
+        "1.5",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.2",
+        "2.2",
+        "2.1"
+      ],
+      [
+        "1.4",
+        "2.5",
+        "1.3",
+        "1.1"
+      ],
+      [
+        "1.4",
+        "2.2",
+        "3.1",
+        "1.1"
+      ],
+      [
+        "1.4",
+        "1.3",
+        "1.1"
+      ],
+      [
+        "1.4",
+        "1.5",
+        "2.2",
+        "2.4"
+      ]
+    ],
+    "ground_truth": [
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.5",
+        "3.3"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "3.4",
+        "2.2",
+        "4.3",
+        "1.5",
+        "2.4",
+        "2.5",
+        "4.2"
+      ],
+      [
+        "1.2",
+        "2.6",
+        "3.4",
+        "2.2",
+        "4.3",
+        "1.5",
+        "2.4",
+        "2.5",
+        "4.2"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "3.3"
+      ],
+      [
+        "1.2",
+        "1.6"
+      ],
+      [
+        "1.2",
+        "1.6"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "2.3",
+        "3.3",
+        "2.2",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "2.2"
+      ],
+      [
+        "3.2",
+        "2.2"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      [
+        "3.2",
+        "3.3",
+        "1.1"
+      ],
+      []
+    ]
+  },
+  "cot_full_dataset": {
+    "metrics": {
+      "exact_match_accuracy": 0.04,
+      "mean_sample_f1": 0.18276945276945278,
+      "category_accuracy": 0.66,
+      "n_samples": 50
+    },
+    "metadata": [
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 7356,
+        "predicted": [
+          "1.1",
+          "2.5",
+          "1.5"
+        ],
+        "ground_truth": [
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 85064,
+        "predicted": [
+          "1.1",
+          "1.5",
+          "2.5",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.1",
+          "1.3",
+          "1.5",
+          "2.2",
+          "2.6",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 4736,
+        "predicted": [
+          "1.1",
+          "1.3",
+          "1.4"
+        ],
+        "ground_truth": [
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 60741,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "2.5",
+          "1.4"
+        ],
+        "ground_truth": [
+          "2.6",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 3481,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.4"
+        ],
+        "ground_truth": [
+          "2.6",
+          "3.1"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 9817,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "3.3"
+        ],
+        "ground_truth": [
+          "1.1",
+          "1.3",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 4781,
+        "predicted": [
+          "1.1",
+          "2.2",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "2.1",
+          "2.6",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 3455,
+        "predicted": [
+          "2.6",
+          "1.2"
+        ],
+        "ground_truth": [
+          "1.5",
+          "2.6",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 92579,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.4",
+          "1.5",
+          "2.5"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.5",
+          "2.2",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 37671,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "2.2",
+          "2.5"
+        ],
+        "ground_truth": [
+          "3.1"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 38162,
+        "predicted": [
+          "1.1",
+          "1.4",
+          "2.5",
+          "2.6"
+        ],
+        "ground_truth": [
+          "1.3",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 9662,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "2.5",
+          "3.3"
+        ],
+        "ground_truth": []
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 100642,
+        "predicted": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "2.5"
+        ],
+        "ground_truth": [
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "GSM",
+        "trace_length": 3078,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.4",
+          "2.4"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "2.1",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 6994,
+        "predicted": [
+          "1.4",
+          "2.6",
+          "3.3"
+        ],
+        "ground_truth": [
+          "1.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 5231,
+        "predicted": [],
+        "ground_truth": [
+          "1.3",
+          "2.3",
+          "2.6",
+          "3.1",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 3064,
+        "predicted": [
+          "1.1",
+          "2.6"
+        ],
+        "ground_truth": [
+          "1.1",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 11453,
+        "predicted": [
+          "2.2",
+          "2.5",
+          "3.3"
+        ],
+        "ground_truth": [
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "GSM",
+        "trace_length": 3379,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.4",
+          "2.5"
+        ],
+        "ground_truth": [
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 2767,
+        "predicted": [
+          "1.1",
+          "1.2"
+        ],
+        "ground_truth": [
+          "1.3",
+          "2.6",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 75291,
+        "predicted": [
+          "1.3",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.1",
+          "3.1"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 6565,
+        "predicted": [],
+        "ground_truth": [
+          "1.3",
+          "1.5",
+          "2.2",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 89280,
+        "predicted": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "3.2"
+        ],
+        "ground_truth": [
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "GSM",
+        "trace_length": 3520,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "2.5"
+        ],
+        "ground_truth": [
+          "1.1",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "ChatDev",
+        "benchmark": "ProgramDev",
+        "trace_length": 310708,
+        "predicted": [
+          "1.1",
+          "1.5"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.5"
+        ]
+      },
+      {
+        "mas_name": "HyperAgent",
+        "benchmark": "SWE-Bench-Lite",
+        "trace_length": 30415,
+        "predicted": [
+          "2.1",
+          "2.2"
+        ],
+        "ground_truth": []
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 6185,
+        "predicted": [
+          "1.1",
+          "2.2",
+          "1.2"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.4",
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.6",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 2059,
+        "predicted": [
+          "1.2",
+          "2.6"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.5"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 4425,
+        "predicted": [
+          "1.1",
+          "3.3"
+        ],
+        "ground_truth": [
+          "1.1",
+          "2.6",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 6566,
+        "predicted": [
+          "1.1",
+          "1.4",
+          "2.5"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "2.2",
+          "2.3",
+          "2.6",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 7131,
+        "predicted": [],
+        "ground_truth": [
+          "1.1",
+          "1.5",
+          "2.3",
+          "2.6",
+          "3.1"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 3938,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.4",
+          "2.5"
+        ],
+        "ground_truth": [
+          "1.3",
+          "2.2",
+          "2.6",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "ChatDev",
+        "benchmark": "ProgramDev",
+        "trace_length": 233884,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.5"
+        ],
+        "ground_truth": [
+          "1.1",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "ChatDev",
+        "benchmark": "ProgramDev",
+        "trace_length": 218686,
+        "predicted": [
+          "1.1",
+          "1.5",
+          "2.5"
+        ],
+        "ground_truth": []
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "GSM",
+        "trace_length": 3892,
+        "predicted": [
+          "1.1",
+          "1.3",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.3"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 3002,
+        "predicted": [
+          "1.1",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.5",
+          "2.1",
+          "2.3",
+          "2.6",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 11931,
+        "predicted": [
+          "1.1",
+          "1.4",
+          "2.1"
+        ],
+        "ground_truth": [
+          "1.3",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 3783,
+        "predicted": [
+          "1.1",
+          "1.2"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.5",
+          "2.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "GSM",
+        "trace_length": 18806,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "2.1",
+          "2.2"
+        ],
+        "ground_truth": [
+          "2.2",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "GSM",
+        "trace_length": 3897,
+        "predicted": [],
+        "ground_truth": [
+          "2.2",
+          "2.6",
+          "3.1",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "HyperAgent",
+        "benchmark": "SWE-Bench-Lite",
+        "trace_length": 59015,
+        "predicted": [
+          "1.1",
+          "1.5",
+          "2.2",
+          "2.3",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.1",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 8182,
+        "predicted": [
+          "1.2",
+          "1.4",
+          "3.1",
+          "3.3"
+        ],
+        "ground_truth": [
+          "1.1",
+          "1.3",
+          "1.5",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.6",
+          "3.1",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "Magentic",
+        "benchmark": "GAIA",
+        "trace_length": 51614,
+        "predicted": [
+          "1.1",
+          "1.2",
+          "2.5",
+          "2.6",
+          "3.3"
+        ],
+        "ground_truth": [
+          "1.1",
+          "2.2",
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 6411,
+        "predicted": [],
+        "ground_truth": [
+          "3.2"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 8267,
+        "predicted": [
+          "1.4",
+          "3.1"
+        ],
+        "ground_truth": []
+      },
+      {
+        "mas_name": "OpenManus",
+        "benchmark": "ProgramDev",
+        "trace_length": 25822,
+        "predicted": [
+          "1.1",
+          "1.4",
+          "1.5",
+          "2.2"
+        ],
+        "ground_truth": [
+          "1.1"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "MMLU",
+        "trace_length": 5575,
+        "predicted": [],
+        "ground_truth": []
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 9416,
+        "predicted": [
+          "2.6",
+          "3.3",
+          "3.1"
+        ],
+        "ground_truth": [
+          "1.3",
+          "1.4",
+          "1.5",
+          "2.2",
+          "2.3",
+          "2.6"
+        ]
+      },
+      {
+        "mas_name": "AG2",
+        "benchmark": "Olympiad",
+        "trace_length": 3614,
+        "predicted": [
+          "1.1",
+          "1.4"
+        ],
+        "ground_truth": [
+          "1.1",
+          "1.3",
+          "1.4",
+          "1.5",
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.6",
+          "3.1",
+          "3.3"
+        ]
+      },
+      {
+        "mas_name": "MetaGPT",
+        "benchmark": "ProgramDev",
+        "trace_length": 8692,
+        "predicted": [
+          "1.2"
+        ],
+        "ground_truth": [
+          "2.2",
+          "2.6",
+          "3.3"
+        ]
+      }
+    ]
+  }
+}

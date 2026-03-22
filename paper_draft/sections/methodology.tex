@@ -1,0 +1,94 @@
+\section{Methodology}
+\label{sec:method}
+
+We design three experiments to test the feasibility of game-based multi-agent orchestration.
+Experiment~1 evaluates whether LLMs can diagnose failures in multi-agent traces.
+Experiment~2 tests whether topology choice produces meaningfully different failure profiles.
+Experiment~3 analyzes whether diagnostic accuracy scales with trace complexity.
+
+\subsection{Failure Taxonomy and Data}
+\label{sec:data}
+
+We adopt the \mast failure taxonomy \cite{cemri2025mast}, which defines 14 failure modes across 3 categories:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item \textbf{Category 1 -- Specification}: Poor task constraint compliance (1.1), reasoning-action inconsistency (1.2), undetected ambiguities (1.3), failure to elicit clarification (1.4), unaware of stopping conditions (1.5).
+    \item \textbf{Category 2 -- Coordination}: Unbatched repetitive execution (2.1), step repetition (2.2), conversation history loss (2.3), conversation reset (2.4), task derailment (2.5), role disobedience (2.6).
+    \item \textbf{Category 3 -- Verification}: Premature termination (3.1), information withholding (3.2), no or incomplete verification (3.3).
+\end{itemize}
+
+\para{Datasets.}
+Our primary evaluation uses the \mastdata human-labeled subset: 19 execution traces from 7 multi-agent frameworks (ChatDev, MetaGPT, OpenManus, Magentic, AG2, AppWorld, HyperAgent) across 7 benchmarks, each annotated by 3 human raters with majority-vote ground truth.
+One trace with no majority agreement is excluded, yielding 18 traces for evaluation.
+We additionally sample 50 traces from the full \mastdata corpus (1,242 LLM-annotated traces) for extended evaluation.
+
+\para{Preprocessing.}
+Traces are parsed from JSONL format.
+Long traces are truncated to approximately 6,000 tokens, preserving both the start and end of the execution to retain task setup and final outcomes.
+Failure labels are normalized to $X.Y$ format and aggregated via majority vote for human-labeled data.
+
+\subsection{Experiment 1: LLM Failure Diagnosis}
+\label{sec:exp1}
+
+We evaluate \gptfull as a failure classifier using three prompting strategies:
+
+\para{\zeroshot.}
+The prompt contains the full \mast taxonomy (all 14 failure modes with descriptions) followed by the execution trace.
+The model must return a JSON list of identified failure mode codes.
+
+\para{\fewshot.}
+The prompt includes 3 exemplar trace--label pairs before the target trace.
+Exemplars are selected to cover all three failure categories.
+
+\para{\cot.}
+The prompt instructs the model to first analyze the trace step-by-step, identify potential issues in each agent interaction, then map observations to \mast failure codes.
+The model produces both reasoning and a final JSON classification.
+
+All strategies use temperature 0.0 for deterministic outputs and a maximum of 1,000 tokens.
+We evaluate on both the 18 human-labeled traces and 50 sampled traces from the full dataset.
+
+\para{Metrics.}
+We report exact match (all failure codes correct), mean F1 (per-trace overlap between predicted and ground-truth codes), and category accuracy (whether the correct failure \emph{category} is identified, regardless of specific code).
+
+\subsection{Experiment 2: Pipeline Topologies}
+\label{sec:exp2}
+
+We implement three multi-agent pipeline topologies using \gptmini (temperature 0.3, max 1,500 tokens) as the agent model:
+
+\para{\chainT topology (3 agents).}
+A sequential pipeline: Planner $\rightarrow$ Executor $\rightarrow$ Reviewer.
+The planner decomposes the task, the executor follows the plan, and the reviewer verifies the output.
+This is the simplest topology with minimal coordination overhead.
+
+\para{\hubT topology (4 agents).}
+A coordinator-specialist structure: Coordinator $\rightarrow$ [Analyst, Implementer] $\rightarrow$ Coordinator.
+The coordinator dispatches subtasks to specialists and synthesizes their outputs.
+This introduces a central coordination point.
+
+\para{\debateT topology (5 agents).}
+A deliberative structure: [Proposer$_1$, Proposer$_2$] $\rightarrow$ [Critic$_1$, Critic$_2$] $\rightarrow$ Judge.
+Two proposers independently generate solutions, two critics evaluate them, and a judge selects the best.
+This maximizes redundancy at the cost of coordination overhead.
+
+\para{Tasks.}
+We run each topology on 10 diverse tasks spanning mathematics, coding, reasoning, writing, analysis, planning, and debugging---30 runs total.
+Tasks are selected to be within \gptmini's capabilities to isolate topology effects from model limitations.
+
+\para{Evaluation.}
+Each execution trace is diagnosed using the \cot strategy from Experiment~1.
+Output quality is assessed by \gptfull on a 1--5 scale.
+We compare failure counts, failure mode distributions, and quality scores across topologies.
+
+\subsection{Experiment 3: Diagnostic Scaling}
+\label{sec:exp3}
+
+We analyze the relationship between trace complexity and diagnostic accuracy using two approaches.
+First, we compute the Spearman rank correlation between trace length (in characters) and the agreement between LLM predictions and ground-truth labels across the Experiment~1 full dataset.
+Second, we compare mean trace length, failure count, and quality across the three topologies from Experiment~2 to assess whether more complex topologies (longer traces, more agents) degrade diagnostic utility.
+
+\subsection{Implementation Details}
+\label{sec:implementation}
+
+All experiments use the OpenAI API with \gptfull for diagnosis and evaluation, and \gptmini for pipeline agents.
+Random seed is fixed at 42 for reproducibility.
+Total API usage is approximately 170 calls across all experiments.
+We use NumPy 2.2.6, SciPy 1.17.1, and scikit-learn 1.7.2 for statistical analysis, and Matplotlib 3.10.8 with Seaborn 0.13.2 for visualization.

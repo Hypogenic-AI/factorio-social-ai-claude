@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/workspaces/factorio-social-ai-claude/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/workspaces/factorio-social-ai-claude/literature_review.md",
+        "resources_catalog": "/workspaces/factorio-social-ai-claude/resources.md",
+        "papers_dir": "/workspaces/factorio-social-ai-claude/papers",
+        "datasets_dir": "/workspaces/factorio-social-ai-claude/datasets",
+        "code_dir": "/workspaces/factorio-social-ai-claude/code"
+      },
+      "log_file": "/workspaces/factorio-social-ai-claude/logs/resource_finder_claude.log",
+      "transcript_file": "/workspaces/factorio-social-ai-claude/logs/resource_finder_claude_transcript.jsonl",
+      "elapsed_time": 1555.7713487148285
+    },
+    "experiment_runner": {
+      "success": true,
+      "return_code": 0,
+      "elapsed_time": 1570.5039241313934,
+      "log_file": "/workspaces/factorio-social-ai-claude/logs/execution_claude.log",
+      "transcript_file": "/workspaces/factorio-social-ai-claude/logs/execution_claude_transcript.jsonl"
+    }
+  },
+  "work_dir": "/workspaces/factorio-social-ai-claude"
+}

@@ -1,0 +1,14 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We investigated the feasibility of a game-inspired approach to multi-agent LLM orchestration, testing three prerequisites: diagnostic capability, strategic depth from topology choice, and diagnostic scaling.
+Our experiments show that LLMs can diagnose failure categories in multi-agent traces with 79\% accuracy using chain-of-thought prompting, that pipeline topology meaningfully shapes failure profiles (chain: 5 failures, hub: 13, debate: 20---with distinct dominant categories), and that diagnostic accuracy does not significantly degrade with trace complexity.
+
+These findings validate the core design premise: topology choice creates genuine strategic tradeoffs between process efficiency and coordination overhead, and LLM-based diagnostics can power the observation-and-adjustment gameplay loop.
+The process failures we detect---step repetition, role disobedience, task derailment---occur even in successful runs, providing a rich optimization space for players to explore.
+
+Several directions remain open.
+Harder tasks are needed to reveal topology-dependent quality differences, not just process efficiency differences.
+A broader set of topologies (tree, mesh, random DAG) would expand the strategic space.
+Most critically, a functional prototype with real players is needed to validate the game design hypotheses that our technical results support.
+We believe the intersection of game design and multi-agent orchestration is a promising direction for making complex AI systems accessible, observable, and debuggable.

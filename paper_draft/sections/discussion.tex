@@ -1,0 +1,58 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\para{Feasibility of game-based orchestration.}
+Our results support the core premise that a game-inspired approach to multi-agent orchestration is technically feasible.
+The three necessary conditions are met: LLMs can diagnose failures (79\% category accuracy), topology choice creates strategic depth (distinct failure profiles across chain, hub, and debate), and diagnostics scale without significant degradation ($\rho = 0.073$).
+The \mast taxonomy provides a ready-made diagnostic vocabulary, and the category-level alerts we observe---specification, coordination, verification---map naturally to game feedback that players could act on.
+
+\para{Category-level vs.\ exact diagnosis.}
+The gap between category accuracy (79\%) and exact match (5.3\%) deserves attention.
+Exact failure mode classification requires distinguishing between closely related modes (\eg ``undetected ambiguities'' vs.\ ``failure to elicit clarification''), which is challenging even for human annotators---the \mast dataset shows only moderate inter-annotator agreement.
+For a game context, category-level diagnosis may be sufficient: players need to know \emph{what kind} of problem occurred (a specification issue vs.\ a coordination breakdown) rather than the precise failure code.
+The LLM-generated reasoning from \cot prompting provides the detailed context players would need to understand and address specific issues.
+
+\para{Process failures in successful runs.}
+A notable finding is that all topologies achieved perfect task completion and quality, yet the diagnostic system identified 5--20 process failures per topology.
+These ``invisible failures''---coordination inefficiencies that do not affect output quality on easy tasks---are precisely the optimization targets a game would surface.
+In production settings with harder tasks, these process failures would compound and eventually degrade output quality.
+The game-based approach could thus serve as a training ground: players learn to recognize and address coordination issues before they become critical.
+
+\para{Topology as strategy.}
+The three topologies represent a genuine strategic tradeoff.
+The \chainT topology is the most efficient (fewest failures, shortest traces) but provides no redundancy---a single agent failure propagates through the entire pipeline.
+The \debateT topology provides maximum redundancy through independent proposal and critique, but incurs 4$\times$ more coordination failures, particularly step repetition.
+The \hubT topology falls between, with a central coordinator mitigating some coordination issues but introducing role-boundary challenges.
+A game built on these tradeoffs would require players to match topology to task difficulty: simple tasks favor chains, while complex or high-stakes tasks may justify the overhead of debate.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\para{Small evaluation set.}
+Our primary evaluation uses only 18 human-labeled traces.
+While the results are directionally clear, the small sample limits statistical power for fine-grained comparisons between prompting strategies.
+Larger human-annotated datasets would strengthen confidence in absolute accuracy numbers.
+
+\para{Task difficulty.}
+The 10 tasks used in Experiment~2 were all within \gptmini's capabilities, resulting in 100\% completion across all topologies.
+Harder tasks---competitive programming, complex multi-step reasoning---would likely reveal topology-dependent \emph{quality} differences in addition to the process failure differences we observe.
+
+\para{Self-evaluation bias.}
+Output quality in Experiment~2 was assessed by \gptfull, the same model family used for diagnosis.
+This introduces potential bias toward the outputs of \gptmini, which shares training data and optimization objectives.
+Human evaluation would provide a more reliable quality signal.
+
+\para{No player study.}
+We validate the \emph{technical} prerequisites for a game-based approach but do not test the game design itself.
+Player engagement, learning curves, interface design, and satisfaction remain untested.
+A functional prototype with real users is needed to validate the full design premise.
+
+\para{Limited topology diversity.}
+We test only 3 topologies.
+\citet{qian2025scaling} demonstrate that DAG-based systems support many more configurations (tree, mesh, random) with different performance characteristics.
+A full game would need a richer space of topology options to sustain strategic depth.
+
+\para{Diagnostic scope.}
+Our evaluation is limited to the 14 failure modes in the \mast taxonomy.
+Real multi-agent systems may exhibit failure patterns not captured by this taxonomy, particularly as architectures and tasks evolve.
+The diagnostic system would need to be extended or made adaptable to cover emerging failure modes.

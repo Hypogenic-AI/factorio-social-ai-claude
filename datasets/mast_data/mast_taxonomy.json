@@ -1,0 +1,88 @@
+{
+  "source": "https://arxiv.org/abs/2503.13657",
+  "dataset": "https://huggingface.co/datasets/mcemri/MAST-Data",
+  "categories": {
+    "1": "Specification & Constraint Issues",
+    "2": "Inter-Agent Coordination Issues",
+    "3": "Verification & Agreement Issues"
+  },
+  "failure_modes": {
+    "1.1": {
+      "name": "Poor task constraint compliance",
+      "description": "Failure to adhere to the specified constraints or requirements of a given task",
+      "frequency_pct": 29.5
+    },
+    "1.2": {
+      "name": "Inconsistency between reasoning and action",
+      "description": "Discrepancy between the logical reasoning process and the actual actions taken",
+      "frequency_pct": 0.8
+    },
+    "1.3": {
+      "name": "Undetected conversation ambiguities and contradictions",
+      "description": "Failure to recognize unclear or conflicting information within conversations",
+      "frequency_pct": 36.3
+    },
+    "1.4": {
+      "name": "Fail to elicit clarification",
+      "description": "Inability to request additional information between agents when faced with ambiguity",
+      "frequency_pct": 5.7
+    },
+    "1.5": {
+      "name": "Unaware of stopping conditions",
+      "description": "Lack of recognition of criteria that should trigger termination of a process",
+      "frequency_pct": 27.9
+    },
+    "2.1": {
+      "name": "Unbatched repetitive execution",
+      "description": "Inefficient repetition of tasks that could be more effectively grouped and executed",
+      "frequency_pct": 4.0
+    },
+    "2.2": {
+      "name": "Step repetition",
+      "description": "Unnecessary reiteration of previously completed steps in a process",
+      "frequency_pct": 24.4
+    },
+    "2.3": {
+      "name": "Backtracking interruption",
+      "description": "Unexpected context truncation, disregarding recent interaction history",
+      "frequency_pct": 18.0
+    },
+    "2.4": {
+      "name": "Conversation reset",
+      "description": "Unexpected or unwarranted restarting of a dialogue, losing context and progress",
+      "frequency_pct": 3.2
+    },
+    "2.5": {
+      "name": "Derailment from task",
+      "description": "Deviation from the intended objective or focus of a given task",
+      "frequency_pct": null
+    },
+    "2.6": {
+      "name": "Disobey role specification",
+      "description": "Failure to adhere to the defined responsibilities and constraints of an assigned role",
+      "frequency_pct": 39.9
+    },
+    "3.1": {
+      "name": "Disagreement induced inaction",
+      "description": "Persistent inability of agents to converge on a mutually acceptable resolution",
+      "frequency_pct": 16.7
+    },
+    "3.2": {
+      "name": "Withholding relevant information",
+      "description": "Failure to share important data that an agent has obtained",
+      "frequency_pct": 17.4
+    },
+    "3.3": {
+      "name": "Ignoring suggestions from agents",
+      "description": "Disregarding or failing to consider input or recommendations from other agents",
+      "frequency_pct": 22.8
+    }
+  },
+  "dataset_stats": {
+    "total_traces": 1242,
+    "human_labelled_traces": 19,
+    "mas_frameworks": ["ChatDev", "MetaGPT", "OpenManus", "Magentic", "AG2", "AppWorld", "HyperAgent"],
+    "benchmarks": ["ProgramDev", "GAIA", "GSM", "Test-C", "SWE-Bench-Lite", "MMLU", "Olympiad"],
+    "llms": ["GPT-4o", "Claude"]
+  }
+}

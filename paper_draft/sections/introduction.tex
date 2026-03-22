@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:intro}
+
+Multi-agent LLM systems---where multiple language model instances collaborate through specialized roles---are rapidly becoming the default architecture for complex AI tasks \cite{hong2024metagpt,wu2023autogen,qian2024chatdev}.
+Yet despite their proliferation, configuring these systems remains a programming exercise: users must write code to define agent roles, wire communication channels, and debug failures through log inspection.
+When things go wrong, diagnosis is reactive and manual.
+There is no equivalent of the intuitive visual interfaces that made factory-building games like Factorio accessible to millions of non-expert players.
+
+{\bf Why does this matter?}
+The gap between the power of multi-agent systems and their accessibility is widening.
+\citet{cemri2025mast} show that state-of-the-art multi-agent frameworks fail 41--87\% of the time, with failures spanning specification errors, coordination breakdowns, and verification gaps.
+These failure rates suggest that multi-agent orchestration needs better tools for observation and diagnosis---not just better models.
+Meanwhile, game-based interfaces have a track record of making complex systems intuitive: Factorio teaches industrial logistics, SpaceChem teaches molecular programming, and Zachtronics titles teach assembly language---all through visual, interactive gameplay loops.
+
+{\bf What is missing?}
+Three questions must be answered before a game-based approach to multi-agent orchestration is viable.
+First, can LLMs themselves diagnose failures in multi-agent traces?
+Without automated diagnostics, the observation loop that drives gameplay---configure, run, observe failures, adjust---cannot function.
+Second, does pipeline topology create meaningful strategic choices?
+If all configurations produce the same outcomes, there is no game to play.
+Third, do diagnostics scale with system complexity?
+If LLM diagnostics break down as traces grow long and interactions multiply, the approach fails precisely where it is most needed.
+
+{\bf Our approach.}
+We test these three claims empirically.
+We use the \mast failure taxonomy \cite{cemri2025mast}---14 failure modes across 3 categories, grounded in 1,242 annotated execution traces from 7 frameworks---as our diagnostic vocabulary.
+We evaluate \gptfull as a failure classifier on 19 human-labeled traces using three prompting strategies (\zeroshot, \fewshot, and \cot), then construct three pipeline topologies (chain, hub, and debate) and run them on 10 diverse tasks to characterize their failure profiles.
+Finally, we analyze diagnostic accuracy as a function of trace complexity.
+
+{\bf What do we find?}
+LLMs can reliably identify failure \emph{categories} (79\% accuracy with \cot prompting), though exact failure mode classification is harder (25\% F1).
+Different topologies produce clearly distinct failure signatures---chain pipelines have the fewest failures (5), hub topologies introduce coordination issues (13), and debate topologies have the most overhead-related failures (20)---while achieving equivalent output quality.
+Diagnostic accuracy does not significantly degrade with trace complexity ($\rho = 0.073$, $p = 0.632$).
+Together, these results validate the core game design premise: topology choice creates genuine strategic tradeoffs, and LLM diagnostics can power the observation loop.
+
+We make the following contributions:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We evaluate LLM-based failure diagnosis on multi-agent execution traces, finding 79\% category accuracy with chain-of-thought prompting against human-annotated ground truth.
+    \item We characterize the failure profiles of three pipeline topologies (chain, hub, debate), showing that topology choice produces distinct and strategically meaningful tradeoffs between process efficiency and coordination overhead.
+    \item We analyze diagnostic scaling and find no significant degradation with trace complexity, supporting the viability of LLM diagnostics for systems beyond manual inspection.
+    \item We synthesize these findings into a feasibility assessment for game-based multi-agent orchestration, identifying the design requirements and open challenges for such a system.
+\end{itemize}

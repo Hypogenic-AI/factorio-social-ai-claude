@@ -1,0 +1,23 @@
+# Large dataset files
+*.parquet
+*.arrow
+*.bin
+*.h5
+*.hdf5
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# HuggingFace cache
+.cache/
+
+# Large JSON data files (>50MB)
+# Keep smaller JSON files for reference
+
+# GAIA dataset (requires HF auth token)
+gaia/
+
+# Temporary downloads
+*.tmp
+*.download
